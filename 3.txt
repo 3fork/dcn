@@ -1,0 +1,90 @@
+interface range fastEthernet 0/1-2
+switchport mode access
+switchport access vlan 10
+exit
+
+
+
+
+interface range fastEthernet 0/3-4
+switchport mode access
+switchport access vlan 20
+exit
+
+
+
+
+Experiment 3: Inter-VLAN Routing Using Router-on-a-Stick
+
+Aim: To create two VLANs in a switched LAN and establish communication between them using Router-on-a-Stick in Cisco Packet Tracer.
+
+Devices Required:
+
+4 PCs
+1 Cisco 2960 Switch
+1 Cisco 2911 Router
+5 Copper Straight-Through Cables
+
+Procedure:
+
+Connect four PCs to the switch using Fa0/1 to Fa0/4.
+Connect Switch G0/1 to Router G0/0.
+Create VLAN 10 and VLAN 20 on the switch.
+Assign PC0 and PC1 to VLAN 10 (Fa0/1–Fa0/2).
+Assign PC2 and PC3 to VLAN 20 (Fa0/3–Fa0/4).
+Configure switch G0/1 as a trunk port.
+Enable the router interface using no shutdown.
+Configure router subinterface G0/0.10 with VLAN 10 and IP 192.168.10.1.
+Configure router subinterface G0/0.20 with VLAN 20 and IP 192.168.20.1.
+Configure IP addresses and default gateways on all PCs.
+Test communication using ping commands.
+Run Simulation mode and observe ICMP packet transfer.
+
+IP Configuration:
+
+PC0: 192.168.10.2, Gateway: 192.168.10.1
+PC1: 192.168.10.3, Gateway: 192.168.10.1
+PC2: 192.168.20.2, Gateway: 192.168.20.1
+PC3: 192.168.20.3, Gateway: 192.168.20.1
+
+Subnet Mask: 255.255.255.0
+
+Router Configuration:
+
+G0/0.10 → VLAN 10 → 192.168.10.1
+G0/0.20 → VLAN 20 → 192.168.20.1
+
+Commands Used:
+
+cisco
+vlan 10
+vlan 20
+
+interface range fa0/1-2
+switchport mode access
+switchport access vlan 10
+
+interface range fa0/3-4
+switchport mode access
+switchport access vlan 20
+
+interface gigabitEthernet 0/1
+switchport mode trunk
+
+
+Router commands:
+
+cisco
+interface g0/0
+no shutdown
+
+interface g0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+
+interface g0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.1 255.255.255.0
+
+
+Result: Successfully created VLAN 10 and VLAN 20 and established communication within and between the VLANs using Router-on-a-Stick. Ping tests were successful.

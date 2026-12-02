@@ -1,0 +1,52 @@
+arp -a
+
+
+
+
+ping 192.168.1.2
+
+
+
+
+Experiment: Simple LAN and Address Resolution Protocol (ARP)
+
+Aim: To construct a simple LAN and understand the working of ARP using Cisco Packet Tracer.
+
+Software Required: Cisco Packet Tracer.
+
+Components Required:
+
+2 PCs (PC0 and PC1)
+1 Switch (2960)
+2 Copper Straight-Through cables
+
+IP Configuration:
+
+PC0: 192.168.1.1
+PC1: 192.168.1.2
+Subnet Mask: 255.255.255.0
+
+Procedure:
+
+Open Cisco Packet Tracer.
+Place two PCs and one 2960 switch.
+Connect both PCs to the switch using straight-through cables.
+Configure the IP addresses and subnet masks.
+Open PC0 Command Prompt and type arp -a.
+Change to Simulation Mode and select ARP and ICMP filters.
+Select Add Simple PDU and click PC0 followed by PC1.
+Click Capture/Forward to observe packets.
+PC0 sends an ARP Request as a broadcast.
+PC1 sends an ARP Reply as a unicast.
+After ARP resolution, ICMP Request and Reply packets are exchanged.
+Type arp -a again to check the updated ARP table.
+
+Observation:
+
+ARP Request is broadcast, whereas ARP Reply is unicast. PC0 learns PC1's MAC address and stores it in the ARP cache. ICMP communication takes place successfully.
+
+Result:
+
+A simple LAN was successfully constructed, and ARP Request, ARP Reply, ARP cache formation, and ICMP communication were observed using Cisco Packet Tracer.
+
+Important: ARP converts an IPv4 address into its corresponding MAC address.

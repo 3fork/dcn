@@ -1,0 +1,37 @@
+Experiment: To Construct a Wireless LAN and Make PCs Communicate Wirelessly
+
+Aim: To create and configure a Wireless LAN (WLAN) using a wireless router and two laptops in Cisco Packet Tracer and verify communication between them.
+
+Requirements:
+
+Cisco Packet Tracer
+1 WRT300N Wireless Router
+2 Laptop-PT devices
+2 WPC300N wireless modules
+
+Procedure:
+
+Open Cisco Packet Tracer and create a new workspace.
+Place one WRT300N wireless router and two Laptop-PT devices.
+Install WPC300N wireless modules in both laptops.
+Switch ON the laptops and open Desktop → PC Wireless.
+Select the available wireless network (Default) and click Connect.
+Repeat the same process for the second laptop.
+Open Command Prompt on Laptop0 and enter ipconfig to check its IP address.
+Repeat the same for Laptop1.
+Ping Laptop1 from Laptop0 using: ping 192.168.0.101
+Successful replies confirm communication between the laptops.
+Switch to Simulation Mode and select Add Simple PDU.
+Click Laptop0 as the source and Laptop1 as the destination.
+Use Capture/Forward to observe ICMP packet transmission.
+Check the Event List and OSI Model to understand packet processing.
+Verify that the PDU status is Successful.
+
+Observation:
+
+Device	IP Address	Subnet Mask	Gateway
+Laptop0	192.168.0.100	255.255.255.0	192.168.0.1
+Laptop1	192.168.0.101	255.255.255.0	192.168.0.1
+Router	192.168.0.1	255.255.255.0	—
+
+Result: Thus, a Wireless LAN was successfully created using a WRT300N router and two laptops. Both laptops obtained IP addresses through DHCP and communicated successfully using the ping command.

@@ -1,0 +1,111 @@
+enable
+configure terminal
+
+vlan 10
+name VLAN10
+exit
+
+vlan 20
+name VLAN20
+exit
+
+
+
+
+interface range fa0/1-3
+switchport mode access
+switchport access vlan 10
+exit
+
+
+
+
+interface range fa0/4-6
+switchport mode access
+switchport access vlan 20
+exit
+
+
+
+
+end
+show vlan brief
+
+
+
+
+Experiment: To Construct VLANs and Make PCs Communicate Within a VLAN
+
+Procedure:
+
+Step 1: Create Topology
+
+Open Cisco Packet Tracer.
+Place 6 PCs and one 2960 switch.
+Connect PCs to switch ports Fa0/1 to Fa0/6 using Copper Straight-Through cables.
+
+Step 2: Create VLAN 10 and VLAN 20
+
+Enter the following commands in Switch CLI:
+
+cisco
+enable
+configure terminal
+vlan 10
+exit
+vlan 20
+exit
+
+
+Step 3: Assign Ports to VLAN 10
+
+cisco
+interface range fa0/1-3
+switchport mode access
+switchport access vlan 10
+exit
+
+
+Step 4: Assign Ports to VLAN 20
+
+cisco
+interface range fa0/4-6
+switchport mode access
+switchport access vlan 20
+exit
+
+
+Step 5: Verify VLAN Configuration
+
+cisco
+end
+show vlan brief
+
+
+Step 6: Configure IP Addresses
+
+PC0: 192.168.1.1
+PC1: 192.168.1.2
+PC2: 192.168.1.3
+PC3: 192.168.2.1
+PC4: 192.168.2.2
+PC5: 192.168.2.3
+
+Subnet Mask: 255.255.255.0
+
+Step 7: Test Communication Using Ping
+
+PC0 to PC1: ping 192.168.1.2 – Successful.
+PC3 to PC4: ping 192.168.2.2 – Successful.
+PC0 to PC3: ping 192.168.2.1 – Failed.
+
+Step 8: Verify Using Simulation Mode
+
+Select Simulation Mode.
+Select Add Simple PDU.
+Test PC0 to PC1 – Successful.
+Test PC0 to PC3 – Failed.
+
+Result:
+
+Thus, VLAN 10 and VLAN 20 were successfully created. PCs within the same VLAN communicated successfully, while PCs in different VLANs could not communicate because inter-VLAN routing was not configured.
